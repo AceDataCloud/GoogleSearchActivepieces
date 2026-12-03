@@ -44,6 +44,12 @@ test('Google Search posts validated fields and returns the structured synchronou
   });
 });
 
+test('a valid search with no matches returns the empty result rather than failing', async (t) => {
+  t.mock.method(transport, 'sendRequest', async () => ({ body: { organic: [] } }));
+  const result = await actions.search_google.run({ auth, propsValue: { query: 'no matches' } });
+  assert.deepEqual(result, { organic: [] });
+});
+
 test('invalid input never reaches the API and synchronous failures do not leak the response', async (t) => {
   const send = t.mock.method(transport, 'sendRequest', async () => ({ body: { error: 'private error text' } }));
   for (const propsValue of [{ query: ' ' }, { query: 'a', page: 0 }, { query: 'a', number: 1.5 },
