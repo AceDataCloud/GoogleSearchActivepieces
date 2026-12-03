@@ -1,0 +1,265 @@
+{
+  "logoSha256": "cf8b5ead614e5ef7aed0f0a3de1b490563a3812c00f5328ec66d8efc16a2bfc1",
+  "cases": [
+    {
+      "name": "web_results",
+      "action": "search_google",
+      "input": {
+        "query": "Activepieces"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "Activepieces",
+        "type": "search",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "organic": [
+            {
+              "title": "Activepieces",
+              "link": "https://example.test/"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "organic": [
+          {
+            "title": "Activepieces",
+            "link": "https://example.test/"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "empty_results",
+      "action": "search_google",
+      "input": {
+        "query": "no results fixture"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "no results fixture",
+        "type": "search",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "organic": []
+        }
+      },
+      "expected": {
+        "organic": []
+      },
+      "error": null
+    },
+    {
+      "name": "image_options",
+      "action": "search_google",
+      "input": {
+        "query": "sailing",
+        "type": "images",
+        "number": 3,
+        "page": 2,
+        "country": "GB",
+        "language": "en",
+        "range": "w",
+        "imageSize": "large"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "sailing",
+        "type": "images",
+        "number": 3,
+        "page": 2,
+        "country": "GB",
+        "language": "en",
+        "range": "w",
+        "image_size": "large"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "images": [
+            {
+              "imageUrl": "https://example.test/image.png"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "images": [
+          {
+            "imageUrl": "https://example.test/image.png"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "search_news",
+      "action": "search_google",
+      "input": {
+        "query": "fixture news",
+        "type": "news"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture news",
+        "type": "news",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "news": []
+        }
+      },
+      "expected": {
+        "news": []
+      },
+      "error": null
+    },
+    {
+      "name": "search_maps",
+      "action": "search_google",
+      "input": {
+        "query": "fixture maps",
+        "type": "maps"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture maps",
+        "type": "maps",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "maps": []
+        }
+      },
+      "expected": {
+        "maps": []
+      },
+      "error": null
+    },
+    {
+      "name": "search_places",
+      "action": "search_google",
+      "input": {
+        "query": "fixture places",
+        "type": "places"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture places",
+        "type": "places",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "places": []
+        }
+      },
+      "expected": {
+        "places": []
+      },
+      "error": null
+    },
+    {
+      "name": "search_videos",
+      "action": "search_google",
+      "input": {
+        "query": "fixture videos",
+        "type": "videos"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture videos",
+        "type": "videos",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "videos": []
+        }
+      },
+      "expected": {
+        "videos": []
+      },
+      "error": null
+    },
+    {
+      "name": "api_error",
+      "action": "search_google",
+      "input": {
+        "query": "fixture error"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture error",
+        "type": "search",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "error": "fixture private"
+        }
+      },
+      "expected": null,
+      "error": "valid search results"
+    },
+    {
+      "name": "rate_limit_once",
+      "action": "search_google",
+      "input": {
+        "query": "fixture rate limit"
+      },
+      "route": "/serp/google",
+      "request": {
+        "query": "fixture rate limit",
+        "type": "search",
+        "number": 10,
+        "page": 1
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture private"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "empty_query",
+      "action": "search_google",
+      "input": {
+        "query": " "
+      },
+      "route": "/serp/google",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "Enter a query"
+    }
+  ]
+}
